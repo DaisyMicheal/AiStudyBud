@@ -1,0 +1,163 @@
+import type { FormEvent } from 'react'
+import { Eye, EyeOff } from 'lucide-react'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import Input from '../../components/ui/Input'
+import { useAuth } from '../../Hooks/useAuth'
+
+export default function Login() {
+ // state to toggle password visiblity 
+ const [showPassword, setShowPassword] = useState(false)
+ const [email, setEmail] = useState('')
+ const [password, setPassword] = useState('')
+ const navigate = useNavigate()
+ // useAuth  custom state to pull action 
+ const { login, loginWithGoogle, loading, error, clearError } = useAuth()
+
+ // prevent page from reloading on form submit and handle login logic
+ const handleLoginSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  event.preventDefault()
+  const result = await login(email, password)
+  if (result) {
+   navigate('/profile/setup')
+  }
+ }
+
+ return (
+  <section className="flex min-h-screen items-start justify-center bg-linear-to-r from-secondary via-[#f4effd] to-[#F9FAFB] px-4 py-10 sm:items-center">
+   <div className="w-full max-w-190 rounded-2xl bg-white px-6 py-10 shadow-sm sm:px-14">
+    <div className="mx-auto w-full max-w-90">
+     <h1 className="text-[30px] font-semibold text-[#111111]">Welcome back !</h1>
+     <p className="mt-1 text-sm text-[#71717a]">Continue where you left off with your studies</p>
+
+     <div className="mt-7 flex items-center gap-3 text-xs text-[#9ca3af]">
+      <span className="h-px flex-1 bg-[#d4d4d8]" />
+      <span>Log in with</span>
+      <span className="h-px flex-1 bg-[#d4d4d8]" />
+     </div>
+
+     {/* handle ogin with google  */}
+     <div className="mt-4 space-y-3">
+      <button
+       type="button"
+       onClick={async () => {
+        const result = await loginWithGoogle()
+        if (result) {
+         navigate('/profile/setup')
+        }
+       }}
+       disabled={loading}
+       className="flex w-full items-center justify-center gap-3 rounded-md border border-[#d4d4d8] bg-white px-4 py-2.5 text-sm font-medium text-[#111111] transition hover:bg-[#fafafa]"
+      >
+       <img
+        src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+        alt="Google logo"
+        className="h-5 w-5"
+       />
+       Continue with Google
+      </button>
+      <button
+       type="button"
+       onClick={async () => {
+        const result = await loginWithGoogle()
+        if (result) {
+         navigate('/profile/setup')
+        }
+       }}
+       disabled={loading}
+       className="flex w-full items-center justify-center gap-3 rounded-md border border-[#d4d4d8] bg-white px-4 py-2.5 text-sm font-medium text-[#111111] transition hover:bg-[#fafafa]"
+      >
+       <img
+        src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+        alt="Google logo"
+        className="h-5 w-5"
+       />
+       Continue with Google
+      </button>
+     </div>
+
+     <div className="mt-8 flex items-center gap-3 text-xs text-[#9ca3af]">
+      <span className="h-px flex-1 bg-[#d4d4d8]" />
+      <span>or continue with</span>
+      <span className="h-px flex-1 bg-[#d4d4d8]" />
+     </div>
+
+
+     <form className="mt-6 space-y-4" onSubmit={handleLoginSubmit}>
+      <Input
+       id="email"
+       type="email"
+       label="Enter email"
+       placeholder="Enter your email address"
+       value={email}
+       onChange={(event) => {
+        setEmail(event.target.value)
+        clearError()
+       }}
+      />
+
+      <Input
+       id="password"
+       type={showPassword ? 'text' : 'password'}
+       label="Enter password"
+       placeholder="Enter your password"
+       value={password}
+       onChange={(event) => {
+        setPassword(event.target.value)
+        clearError()
+       }}
+       // toggle password visibility
+       endAdornment={
+        <button
+         type="button"
+         onClick={() => setShowPassword((prev) => !prev)}
+         className="text-[#71717a]"
+         aria-label={showPassword ? 'Hide password' : 'Show password'}
+        >
+         {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+        </button>
+       }
+      />
+
+      <div className="flex items-center justify-between text-xs text-[#52525b]">
+       <label className="flex items-center gap-2">
+        <input type="checkbox" className="h-3.5 w-3.5 rounded border-[#a1a1aa]" />
+        Remember me
+       </label>
+
+       {/* reset password with redirect link  */}
+       <Link to="/reset-password" className="hover:text-[#6d28d9]">
+        Forgot password ?
+       </Link>
+      </div>
+
+      {error ? (
+       <p
+        className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+        role="alert"
+       >
+        {error}
+       </p>
+      ) : null}
+
+      {/* submit button  */}
+      <button
+       type="submit"
+       disabled={loading}
+       className="mt-6 w-full rounded-md bg-button px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#5b21b6]"
+      >
+       {loading ? 'Logging in...' : 'Login'}
+      </button>
+     </form>
+
+     <p className="mt-4 text-center text-sm text-[#27272a]">
+      Don&apos;t have an account ?{' '}
+      <Link to="/signup" className="font-medium text-[#6d28d9] hover:underline">
+       Sign in
+      </Link>
+     </p>
+    </div>
+   </div>
+  </section>
+ )
+}

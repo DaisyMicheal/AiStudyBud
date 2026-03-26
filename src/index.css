@@ -1,5 +1,5 @@
-@import 'tailwindcss';
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import 'tailwindcss';
 
 html,
 body {
@@ -29,3 +29,14 @@ h5,
 h6 {
   font-family: 'Montserrat', sans-serif;
 }
+.animate-scroll{
+  animation: scroll 30s linear infinite 
+}
+ @keyframes scroll  {
+        from {
+          transform: translateX(0);
+
+        } to {
+          transform: translateX(calc(-50%))
+        }
+      }

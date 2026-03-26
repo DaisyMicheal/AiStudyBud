@@ -1,34 +1,24 @@
-import {
- logo1,
- logo2,
- logo3,
- logo4,
+import { logo1, logo2, logo3, logo4, logo6, logo7 } from '../../assets/images/index'
 
- logo6,
- logo7
-} from '../../assets/images/index'
+const items = [logo1, logo2, logo3, logo4, logo6, logo7]
 
-export default function slider() {
- return (
-  <div className="flex-col justify-center mt-20">
-   <div>
-    <p className="text-lg font-medium text-center mb-2">Trusted by word best university </p>
-   </div>
+export default function Slider() {
+  return (
+    <section className="mt-14 sm:mt-20">
+      <p className="text-center text-lg font-medium text-[#1f2937]">Trusted by word best university</p>
+      <div className='mt-6 flex items-center justify-center overflow-hidden gap-x-8 gap-y-4 opacity-55'>
+        <div className='flex w-max animate-scroll gap-6 hover:[animation-play-state:paused] '>
+          {[...items, ...items].map((item, index) => (
+            <img key={index} src={item} alt={`Items ${index + 1}`} className="h-10 w-auto object-contain" />
 
 
-   <div className="flex flex-row justify-center gap-4 mt-6 opacity-50 " >
-    <img src={logo1} alt="" style={{ width: 57, height: 50 }} />
-    <img src={logo2} alt="" style={{ width: 131, height: 50 }} />
-    <img src={logo3} alt="" style={{ width: 38, height: 50 }} />
-    <img src={logo4} alt="" style={{ width: 172, height: 50 }} />
+          ))}
 
-    <img src={logo6} alt="" style={{ width: 172, height: 50 }} />
-    <img src={logo7} alt="" style={{ width: 172, height: 50 }} />
+        </div>
 
+      </div>
 
-   </div>
-
-  </div>
-
- )
+    </section>
+  )
 }
+
